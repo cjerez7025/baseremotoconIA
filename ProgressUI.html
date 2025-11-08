@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 15px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: slideIn 0.5s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      color: #2d3748;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .header p {
+      color: #718096;
+      font-size: 13px;
+    }
+
+    .etapa-actual {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .etapa-actual.error {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+      50% {
+        box-shadow: 0 15px 35px rgba(102, 126, 234, 0.6);
+      }
+    }
+
+    .etapa-icono {
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 12px;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .etapa-nombre {
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .etapa-descripcion {
+      text-align: center;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .error-details {
+      margin-top: 15px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      font-size: 11px;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+
+    .progress-container {
+      margin-bottom: 20px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #4a5568;
+    }
+
+    .progress-bar-container {
+      background: #e2e8f0;
+      border-radius: 10px;
+      height: 30px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(72, 187, 120, 0.4);
+    }
+
+    .progress-text {
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #718096;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      color: #2d3748;
+      font-weight: 700;
+    }
+
+    .timeline {
+      background: #f7fafc;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .timeline-title {
+      font-size: 12px;
+      color: #4a5568;
+      margin-bottom: 12px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .timeline-steps {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .timeline-steps::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-dot.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: #667eea;
+      transform: scale(1.15);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .timeline-dot.completed {
+      background: #48bb78;
+      border-color: #48bb78;
+      color: white;
+    }
+
+    .timeline-label {
+      font-size: 10px;
+      color: #718096;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .completion-message {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      color: white;
+      border-radius: 15px;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .completion-message.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .completion-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .completion-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .completion-text {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .success-overlay.show {
+      display: flex;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    .success-content {
+      text-align: center;
+      color: white;
+    }
+
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .success-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .success-message {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 Procesamiento de Ejecutivos</h1>
+      <p>Distribuyendo y organizando datos</p>
+    </div>
+
+    <div class="etapa-actual" id="etapaActual">
+      <div class="etapa-icono" id="etapaIcono">⚡</div>
+      <div class="etapa-nombre" id="etapaNombre">Iniciando</div>
+      <div class="etapa-descripcion" id="etapaDescripcion">Preparando proceso...</div>
+      <div class="error-details" id="errorDetails" style="display: none;"></div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-info">
+        <span id="progresoTexto">Iniciando...</span>
+        <span id="progresoItems">0/0</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%">
+          <div class="progress-text" id="progressText">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Etapa</div>
+        <div class="stat-value" id="statEtapa">0/11</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Progreso</div>
+        <div class="stat-value" id="statPorcentaje">0%</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-title">Progreso del Proceso</div>
+      <div class="timeline-steps">
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot1">🔍</div>
+          <div class="timeline-label">Detectar</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot2">👥</div>
+          <div class="timeline-label">Analizar</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot3">📊</div>
+          <div class="timeline-label">Crear</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot4">📋</div>
+          <div class="timeline-label">Reportes</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot5">🗂️</div>
+          <div class="timeline-label">Ordenar</div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot" id="dot6">✅</div>
+          <div class="timeline-label">Completar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="completion-message" id="completionMessage">
+      <div class="completion-icon">🎉</div>
+      <div class="completion-title">¡Completado!</div>
+      <div class="completion-text">Proceso finalizado exitosamente</div>
+    </div>
+  </div>
+
+  <div class="success-overlay" id="success">
+    <div class="success-content">
+      <div class="success-icon">✅</div>
+      <div class="success-title">¡Completado!</div>
+      <div class="success-message">Proceso finalizado exitosamente</div>
+    </div>
+  </div>
+
+  <script>
+    var etapas = [
+      { id: 1, icono: '🔍', nombre: 'Detección' },
+      { id: 2, icono: '📊', nombre: 'Lectura' },
+      { id: 3, icono: '👥', nombre: 'Análisis' },
+      { id: 4, icono: '✓', nombre: 'Validación' },
+      { id: 5, icono: '📄', nombre: 'Creación' },
+      { id: 6, icono: '🗃️', nombre: 'BBDD_REPORTE' },
+      { id: 7, icono: '📈', nombre: 'RESUMEN' },
+      { id: 8, icono: '📞', nombre: 'LLAMADAS' },
+      { id: 9, icono: '📊', nombre: 'PRODUCTIVIDAD' },
+      { id: 10, icono: '🗂️', nombre: 'Ordenar' },
+      { id: 11, icono: '✅', nombre: 'Finalización' }
+    ];
+
+    var ultimoProgreso = null;
+    var contadorErrores = 0;
+    var maxErrores = 10;
+    var hayError = false;
+
+    function actualizarProgreso() {
+      google.script.run
+        .withSuccessHandler(function(progreso) {
+          if (!progreso) return;
+
+          contadorErrores = 0;
+
+          if (ultimoProgreso &&
+              progreso.etapa === ultimoProgreso.etapa &&
+              progreso.porcentaje === ultimoProgreso.porcentaje) {
+            setTimeout(actualizarProgreso, 1000);
+            return;
+          }
+
+          ultimoProgreso = progreso;
+
+          // Actualizar icono y nombre de etapa
+          var etapaActual = etapas[progreso.etapa - 1];
+          document.getElementById('etapaIcono').textContent = etapaActual ? etapaActual.icono : '⚡';
+          document.getElementById('etapaNombre').textContent = etapaActual ? etapaActual.nombre : 'Procesando';
+          document.getElementById('etapaDescripcion').textContent = progreso.mensaje || 'En proceso...';
+
+          // Actualizar barra de progreso
+          document.getElementById('progressBar').style.width = progreso.porcentaje + '%';
+          document.getElementById('progressText').textContent = progreso.porcentaje + '%';
+          document.getElementById('progresoTexto').textContent = progreso.mensaje || '';
+
+          if (progreso.ejecutivosTotal > 0) {
+            document.getElementById('progresoItems').textContent =
+              progreso.ejecutivosCreados + '/' + progreso.ejecutivosTotal;
+          } else {
+            document.getElementById('progresoItems').textContent = '';
+          }
+
+          // Actualizar stats
+          document.getElementById('statEtapa').textContent = progreso.etapa + '/11';
+          document.getElementById('statPorcentaje').textContent = progreso.porcentaje + '%';
+
+          // Actualizar timeline principal
+          actualizarTimeline(progreso.etapa);
+
+          // Mostrar mensaje de completado
+          if (progreso.porcentaje >= 100) {
+            setTimeout(function() {
+              document.getElementById('completionMessage').classList.add('show');
+              setTimeout(function() {
+                document.getElementById('success').classList.add('show');
+              }, 1000);
+            }, 500);
+          } else {
+            setTimeout(actualizarProgreso, 800);
+          }
+        })
+        .withFailureHandler(function(error) {
+          console.error('Error obteniendo progreso:', error);
+          contadorErrores++;
+
+          if (contadorErrores < maxErrores) {
+            setTimeout(actualizarProgreso, 2000);
+          } else {
+            var etapaActual = document.getElementById('etapaActual');
+            etapaActual.classList.add('error');
+            document.getElementById('etapaIcono').textContent = '⚠️';
+            document.getElementById('etapaNombre').textContent = 'Error de Conexión';
+            document.getElementById('etapaDescripcion').textContent =
+              'No se puede conectar con el servidor. El proceso puede estar ejecutándose en segundo plano.';
+
+            var errorDetails = document.getElementById('errorDetails');
+            errorDetails.style.display = 'block';
+            errorDetails.textContent = 'Error: ' + (error.message || error.toString()) +
+              '\n\nSi el proceso estaba en ejecución, revisa la hoja de cálculo para ver los resultados.';
+
+            hayError = true;
+          }
+        })
+        .obtenerProgreso();
+    }
+
+    function actualizarTimeline(etapa) {
+      // Resetear todos los dots
+      for (var i = 1; i <= 6; i++) {
+        var dot = document.getElementById('dot' + i);
+        if (dot) {
+          dot.classList.remove('active', 'completed');
+        }
+      }
+
+      // Detección (etapas 1-2)
+      if (etapa >= 1 && etapa <= 2) {
+        document.getElementById('dot1').classList.add(etapa > 2 ? 'completed' : 'active');
+      } else if (etapa > 2) {
+        document.getElementById('dot1').classList.add('completed');
+      }
+
+      // Análisis (etapas 3-4)
+      if (etapa >= 3 && etapa <= 4) {
+        document.getElementById('dot2').classList.add(etapa > 4 ? 'completed' : 'active');
+      } else if (etapa > 4) {
+        document.getElementById('dot2').classList.add('completed');
+      }
+
+      // Crear (etapa 5)
+      if (etapa === 5) {
+        document.getElementById('dot3').classList.add('active');
+      } else if (etapa > 5) {
+        document.getElementById('dot3').classList.add('completed');
+      }
+
+      // Reportes (etapas 6-9)
+      if (etapa >= 6 && etapa <= 9) {
+        document.getElementById('dot4').classList.add(etapa > 9 ? 'completed' : 'active');
+      } else if (etapa > 9) {
+        document.getElementById('dot4').classList.add('completed');
+      }
+
+      // Ordenar (etapa 10)
+      if (etapa === 10) {
+        document.getElementById('dot5').classList.add('active');
+      } else if (etapa > 10) {
+        document.getElementById('dot5').classList.add('completed');
+      }
+
+      // Completar (etapa 11)
+      if (etapa === 11) {
+        document.getElementById('dot6').classList.add('active');
+      }
+    }
+
+    // Iniciar actualización
+    setTimeout(actualizarProgreso, 500);
+  </script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      background: #f5f5f5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    .header {
+      background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      color: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .header h2 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* CHAT CONTAINER */
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      background: white;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-user {
+      text-align: right;
+    }
+
+    .message-content {
+      display: inline-block;
+      max-width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .message-user .message-content {
+      background: #E3F2FD;
+      color: #1565C0;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-assistant .message-content {
+      background: #F5F5F5;
+      color: #333;
+      text-align: left;
+      border-bottom-left-radius: 4px;
+      white-space: pre-line;
+    }
+
+    .message-time {
+      font-size: 10px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .message-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-small {
+      padding: 4px 10px;
+      font-size: 11px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-small:hover {
+      background: #f0f0f0;
+    }
+
+    /* INPUT AREA */
+    .input-area {
+      padding: 12px;
+      background: white;
+      border-top: 1px solid #ddd;
+    }
+
+    .input-wrapper {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #consultaInput {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    #consultaInput:focus {
+      outline: none;
+      border-color: #2196F3;
+      box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.1);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    /* SUGERENCIAS */
+    .sugerencias {
+      padding: 12px;
+      background: #FAFAFA;
+      border-top: 1px solid #ddd;
+    }
+
+    .sugerencias-title {
+      font-size: 11px;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sugerencia-item {
+      display: inline-block;
+      padding: 6px 12px;
+      margin: 4px 4px 4px 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 16px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sugerencia-item:hover {
+      background: #E3F2FD;
+      border-color: #2196F3;
+      color: #1976D2;
+    }
+
+    /* ESTADÍSTICAS */
+    .stats {
+      padding: 12px;
+      background: #F5F5F5;
+      border-top: 1px solid #ddd;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .stats-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-item {
+      margin-bottom: 4px;
+    }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      padding: 15px;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .spinner {
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #2196F3;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 10px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error {
+      background: #FFEBEE;
+      color: #C62828;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin: 10px 15px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 20px;
+      color: #999;
+      font-size: 13px;
+    }
+
+    .empty-state-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <h2>
+      <span>🤖</span>
+      <span>Asistente de Seguros</span>
+    </h2>
+    <p id="sponsorInfo">Cargando...</p>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-container" id="chatContainer">
+    <div class="empty-state">
+      <div class="empty-state-icon">💬</div>
+      <p>¡Hola! Estoy aquí para ayudarte.</p>
+      <p>Escribe tu consulta o selecciona una sugerencia.</p>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-area">
+    <div class="input-wrapper">
+      <input 
+        type="text" 
+        id="consultaInput" 
+        placeholder="Escribe tu consulta..."
+        onkeypress="handleKeyPress(event)"
+      >
+      <button class="btn btn-secondary" onclick="limpiarChat()">🗑️</button>
+      <button class="btn btn-primary" onclick="enviarConsulta()">📤 Enviar</button>
+    </div>
+  </div>
+
+  <!-- SUGERENCIAS -->
+  <div class="sugerencias">
+    <div class="sugerencias-title">💡 Sugerencias Rápidas</div>
+    <div id="sugerenciasContainer">
+      <span class="sugerencia-item" onclick="usarSugerencia(this)">Copago consulta médica</span>
+      <span class="sugerencia-item" onclick="usarSugerencia(this)">Copago urgencia</span>
+      <span class="sugerencia-item" onclick="usarSugerencia(this)">Cobertura hospitalización</span>
+      <span class="sugerencia-item" onclick="usarSugerencia(this)">Clínicas en red</span>
+      <span class="sugerencia-item" onclick="usarSugerencia(this)">Medicamentos cubiertos</span>
+    </div>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="stats">
+    <div class="stats-title">📊 Estadísticas Hoy</div>
+    <div class="stat-item">• Consultas: <span id="statConsultas">0</span></div>
+    <div class="stat-item">• Tiempo promedio: <span id="statTiempo">0.0</span>s</div>
+  </div>
+
+  <script>
+    // Variables globales
+    let sponsor = '';
+    let consultasHoy = 0;
+
+    // Inicialización
+    window.onload = function() {
+      cargarInfo();
+      cargarEstadisticas();
+    };
+
+    // Cargar información del sponsor
+    function cargarInfo() {
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            sponsor = result.sponsor;
+            document.getElementById('sponsorInfo').textContent = 'Sponsor: ' + result.sponsor;
+          } else {
+            document.getElementById('sponsorInfo').textContent = 'Error: ' + result.error;
+          }
+        })
+        .withFailureHandler(function(error) {
+          mostrarError('Error cargando información: ' + error);
+        })
+        .obtenerInfoSponsorAsistente();
+    }
+
+    // Cargar estadísticas
+    function cargarEstadisticas() {
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            document.getElementById('statConsultas').textContent = result.total;
+            document.getElementById('statTiempo').textContent = result.promedio.toFixed(1);
+            consultasHoy = result.total;
+          }
+        })
+        .withFailureHandler(function(error) {
+          console.error('Error cargando estadísticas:', error);
+        })
+        .obtenerHistorialDia();
+    }
+
+    // Enviar consulta
+    function enviarConsulta() {
+      const input = document.getElementById('consultaInput');
+      const consulta = input.value.trim();
+
+      if (!consulta) {
+        return;
+      }
+
+      // Limpiar input
+      input.value = '';
+
+      // Agregar mensaje del usuario
+      agregarMensaje(consulta, 'user');
+
+      // Mostrar loading
+      mostrarLoading();
+
+      // Enviar a backend
+      google.script.run
+        .withSuccessHandler(function(result) {
+          ocultarLoading();
+
+          if (result.success) {
+            agregarMensaje(result.respuesta, 'assistant', result.fuente);
+            
+            // Actualizar estadísticas
+            consultasHoy++;
+            document.getElementById('statConsultas').textContent = consultasHoy;
+          } else {
+            mostrarError(result.error);
+          }
+        })
+        .withFailureHandler(function(error) {
+          ocultarLoading();
+          mostrarError('Error al procesar consulta: ' + error);
+        })
+        .procesarConsultaAsistente(consulta);
+    }
+
+    // Agregar mensaje al chat
+    function agregarMensaje(texto, tipo, fuente) {
+      const container = document.getElementById('chatContainer');
+      
+      // Remover empty state si existe
+      const emptyState = container.querySelector('.empty-state');
+      if (emptyState) {
+        emptyState.remove();
+      }
+
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'message message-' + tipo;
+
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'message-content';
+      contentDiv.textContent = texto;
+
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'message-time';
+      timeDiv.textContent = new Date().toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit'});
+
+      messageDiv.appendChild(contentDiv);
+      messageDiv.appendChild(timeDiv);
+
+      // Si es del asistente, agregar botones
+      if (tipo === 'assistant') {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'message-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'btn-small';
+        copyBtn.textContent = '📋 Copiar';
+        copyBtn.onclick = function() {
+          copiarTexto(texto);
+        };
+
+        actionsDiv.appendChild(copyBtn);
+
+        if (fuente) {
+          const sourceSpan = document.createElement('span');
+          sourceSpan.className = 'btn-small';
+          sourceSpan.textContent = '📚 ' + fuente;
+          sourceSpan.style.border = 'none';
+          sourceSpan.style.cursor = 'default';
+          actionsDiv.appendChild(sourceSpan);
+        }
+
+        messageDiv.appendChild(actionsDiv);
+      }
+
+      container.appendChild(messageDiv);
+
+      // Scroll al final
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Copiar texto al portapapeles
+    function copiarTexto(texto) {
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      // Mostrar feedback
+      alert('✓ Texto copiado al portapapeles');
+    }
+
+    // Mostrar loading
+    function mostrarLoading() {
+      const container = document.getElementById('chatContainer');
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'loading';
+      loadingDiv.id = 'loading';
+      loadingDiv.innerHTML = '<div class="spinner"></div><p>Buscando respuesta...</p>';
+      container.appendChild(loadingDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // Ocultar loading
+    function ocultarLoading() {
+      const loading = document.getElementById('loading');
+      if (loading) {
+        loading.remove();
+      }
+    }
+
+    // Mostrar error
+    function mostrarError(mensaje) {
+      const container = document.getElementById('chatContainer');
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'error';
+      errorDiv.textContent = '⚠️ ' + mensaje;
+      container.appendChild(errorDiv);
+      container.scrollTop = container.scrollHeight;
+
+      setTimeout(function() {
+        errorDiv.remove();
+      }, 5000);
+    }
+
+    // Limpiar chat
+    function limpiarChat() {
+      const container = document.getElementById('chatContainer');
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">💬</div>
+          <p>Chat limpiado</p>
+          <p>Escribe una nueva consulta</p>
+        </div>
+      `;
+    }
+
+    // Usar sugerencia
+    function usarSugerencia(elemento) {
+      const texto = elemento.textContent;
+      document.getElementById('consultaInput').value = texto;
+      enviarConsulta();
+    }
+
+    // Handle Enter key
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        enviarConsulta();
+      }
+    }
+  </script>
+</body>
+</html>

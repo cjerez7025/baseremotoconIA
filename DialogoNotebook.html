@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 0;
+      overflow-y: auto;  /* ✅ SCROLL VERTICAL */
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      padding: 0;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 480px;
+      margin: 20px auto;
+      overflow: hidden;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 25px;  /* ✅ REDUCIDO DE 30px A 25px */
+      text-align: center;
+      color: white;
+    }
+
+    .header-icon {
+      font-size: 42px;  /* ✅ REDUCIDO DE 48px A 42px */
+      margin-bottom: 8px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .header h2 {
+      font-size: 22px;  /* ✅ REDUCIDO DE 24px A 22px */
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 25px;  /* ✅ REDUCIDO DE 30px A 25px */
+    }
+
+    .sponsor-info {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 12px;
+      padding: 18px;  /* ✅ REDUCIDO DE 20px A 18px */
+      margin-bottom: 18px;  /* ✅ REDUCIDO DE 20px A 18px */
+      text-align: center;
+    }
+
+    .sponsor-label {
+      font-size: 11px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .sponsor-name {
+      font-size: 26px;  /* ✅ REDUCIDO DE 28px A 26px */
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .seguro-name {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .description {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;  /* ✅ REDUCIDO DE 1.6 A 1.5 */
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;  /* ✅ AGREGADO ESPACIO */
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 18px;  /* ✅ REDUCIDO DE 14px A 12px */
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .icon {
+      font-size: 16px;
+    }
+
+    .info-box {
+      background: #e3f2fd;
+      border-left: 4px solid #2196F3;
+      padding: 12px;  /* ✅ REDUCIDO DE 15px A 12px */
+      border-radius: 8px;
+      margin-top: 0;  /* ✅ QUITADO margin-top */
+      font-size: 12px;
+      color: #1565C0;
+      line-height: 1.4;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">📚</div>
+      <h2>Consultar Seguro</h2>
+      <p>Información sobre tu cobertura</p>
+    </div>
+
+    <div class="content">
+      <div class="sponsor-info">
+        <div class="sponsor-label">Tu Sponsor</div>
+        <div class="sponsor-name"><?= sponsor ?></div>
+        <div class="seguro-name"><?= nombreSeguro ?></div>
+      </div>
+
+      <div class="description">
+        Este NotebookLM contiene toda la información sobre las coberturas, 
+        beneficios y procedimientos del seguro asociado a tu sponsor.
+      </div>
+
+      <div class="btn-container">
+        <button class="btn btn-secondary" onclick="cerrar()">
+          <span class="icon">✖️</span>
+          Cerrar
+        </button>
+        <a href="<?= url ?>" target="_blank" class="btn btn-primary" onclick="setTimeout(cerrar, 500)">
+          <span class="icon">🚀</span>
+          Abrir Notebook
+        </a>
+      </div>
+
+      <div class="info-box">
+        <strong>💡 Tip:</strong>
+        Puedes hacer preguntas específicas en NotebookLM sobre coberturas, 
+        procedimientos y beneficios del seguro.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function cerrar() {
+      google.script.host.close();
+    }
+  </script>
+</body>
+</html>
